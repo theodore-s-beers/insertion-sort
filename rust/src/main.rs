@@ -1,28 +1,24 @@
 #![warn(clippy::pedantic)]
+#![allow(clippy::uninlined_format_args)]
 
-use rand::prelude::*;
 use std::time::Instant;
 
 fn main() {
-    let mut rng = rand::thread_rng();
-
-    let mut big_array: [i32; 10_000] = [0; 10_000];
-    for item in &mut big_array {
-        *item = rng.gen();
-    }
+    let mut big_vec = vec![0i32; 10_000];
+    rand::fill(&mut big_vec);
 
     // println!("{:?}", big_array);
-    let mut cloned = big_array;
+    let mut cloned = big_vec.clone();
 
     let start = Instant::now();
-    insertion_sort(&mut big_array);
+    insertion_sort(&mut big_vec);
     let duration = start.elapsed();
 
     println!("Sorting time for 10,000 integers: {:?}", duration);
     // println!("{:?}", big_array);
 
     cloned.sort_unstable();
-    assert_eq!(big_array, cloned);
+    assert_eq!(big_vec, cloned);
     println!("Sorted correctly!");
 }
 
